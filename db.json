@@ -1,0 +1,148 @@
+{
+  "logs": [
+    {
+      "id": "1",
+      "timestamp": "2026-08-12T10:30:00Z",
+      "level": "error",
+      "service": "users",
+      "message": "Database connection timeout",
+      "meta": {
+        "duration": 5000,
+        "endpoint": "/api/users/123"
+      }
+    },
+    {
+      "id": "2",
+      "timestamp": "2026-08-12T10:31:00Z",
+      "level": "warn",
+      "service": "product",
+      "message": "High memory usage detected",
+      "meta": {
+        "memoryUsage": 85
+      }
+    },
+    {
+      "id": "3",
+      "timestamp": "2026-08-12T10:32:00Z",
+      "level": "info",
+      "service": "order",
+      "message": "Order processed successfully",
+      "meta": {
+        "orderId": "ORD-12345"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "1",
+      "service": "users",
+      "timestamp": "2026-08-12T10:30:00Z",
+      "cpu": 45.5,
+      "memory": 512,
+      "requestCount": 1250,
+      "errorRate": 2.5,
+      "avgResponseTime": 125
+    },
+    {
+      "id": "2",
+      "service": "product",
+      "timestamp": "2026-08-12T10:30:00Z",
+      "cpu": 35.2,
+      "memory": 384,
+      "requestCount": 890,
+      "errorRate": 1.2,
+      "avgResponseTime": 95
+    },
+    {
+      "id": "3",
+      "service": "order",
+      "timestamp": "2026-08-12T10:30:00Z",
+      "cpu": 52.8,
+      "memory": 640,
+      "requestCount": 2100,
+      "errorRate": 3.8,
+      "avgResponseTime": 180
+    }
+  ],
+  "traces": [
+    {
+      "id": "1",
+      "traceId": "trace-abc123",
+      "timestamp": "2026-08-12T10:30:00Z",
+      "service": "gateway",
+      "operation": "GET /api/users",
+      "duration": 245,
+      "status": "success",
+      "spans": 5
+    },
+    {
+      "id": "2",
+      "traceId": "trace-def456",
+      "timestamp": "2026-08-12T10:31:00Z",
+      "service": "product",
+      "operation": "POST /api/products",
+      "duration": 512,
+      "status": "error",
+      "spans": 3
+    }
+  ],
+  "alerts": [
+    {
+      "id": "1",
+      "severity": "critical",
+      "service": "users",
+      "message": "Service response time exceeded threshold",
+      "timestamp": "2026-08-12T10:30:00Z",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "severity": "warning",
+      "service": "order",
+      "message": "Memory usage above 80%",
+      "timestamp": "2026-08-12T10:32:00Z",
+      "status": "active"
+    }
+  ],
+  "runtime": {
+    "eventLoop": {
+      "lag": 12.5,
+      "p95": 45.2,
+      "p99": 89.6
+    },
+    "memory": {
+      "heapUsed": 512,
+      "heapTotal": 1024,
+      "rss": 768,
+      "external": 64
+    },
+    "cpu": {
+      "usage": 45.5,
+      "user": 32.1,
+      "system": 13.4
+    },
+    "gc": {
+      "collections": 145,
+      "duration": 256,
+      "pauseTime": 12.5
+    }
+  },
+  "queries": [
+    {
+      "id": "1",
+      "query": "SELECT * FROM users WHERE status = 'active'",
+      "duration": 1250,
+      "timestamp": "2026-08-12T10:30:00Z",
+      "service": "users",
+      "rowsReturned": 5000
+    },
+    {
+      "id": "2",
+      "query": "UPDATE orders SET status = 'completed' WHERE id = 123",
+      "duration": 890,
+      "timestamp": "2026-08-12T10:31:00Z",
+      "service": "order",
+      "rowsAffected": 1
+    }
+  ]
+}

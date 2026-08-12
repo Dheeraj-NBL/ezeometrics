@@ -1,0 +1,104 @@
+{
+  "baseUrl": "https://172.16.0.33:9000",
+  "secret": "captainamerica",
+  "urlMode": "gateway",
+  "theme": "midnight",
+  "services": [
+    {
+      "id": "gateway",
+      "label": "API Gateway",
+      "prefix": "",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 9000
+    },
+    {
+      "id": "users",
+      "label": "User Service",
+      "prefix": "users",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3001
+    },
+    {
+      "id": "product",
+      "label": "Product Service",
+      "prefix": "product",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3002
+    },
+    {
+      "id": "order",
+      "label": "Order Service",
+      "prefix": "order",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3003
+    },
+    {
+      "id": "notification",
+      "label": "Notification Service",
+      "prefix": "notification",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3004
+    },
+    {
+      "id": "setting",
+      "label": "Setting Service",
+      "prefix": "setting",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3005
+    },
+    {
+      "id": "table",
+      "label": "Table Service",
+      "prefix": "table",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3006
+    },
+    {
+      "id": "report",
+      "label": "Report Service",
+      "prefix": "report",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3007
+    },
+    {
+      "id": "audit",
+      "label": "Audit Logs Service",
+      "prefix": "audit-logs",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3008
+    },
+    {
+      "id": "crm",
+      "label": "CRM Service",
+      "prefix": "crm",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3009
+    },
+    {
+      "id": "bulk",
+      "label": "Bulk Service",
+      "prefix": "bulk",
+      "logPath": "/logs",
+      "runtimePath": "/runtime",
+      "port": 3010
+    },
+    {
+      "id": "collector",
+      "label": "Observability Collector",
+      "prefix": "observability",
+      "logPath": "/logs",
+      "runtimePath": "/health/runtime",
+      "port": 9101
+    }
+  ]
+}
