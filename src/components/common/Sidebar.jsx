@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, ScrollText, Radio, BarChart2, Database,
-  GitBranch, Turtle, Bell, Settings, Zap, Activity
+  GitBranch, Turtle, Bell, Settings, Zap, Activity, Server
 } from 'lucide-react';
 
 const NAV = [
@@ -16,6 +16,7 @@ const NAV = [
   { to: '/slow',          icon: Turtle,           label: 'Slow Queries' },
   { to: '/alerts',        icon: Bell,             label: 'Alerts' },
   { to: '/settings',      icon: Settings,         label: 'Settings' },
+  { to: '/onboarding',    icon: Server,           label: 'Sessions' },
 ];
 
 export function Sidebar({ collapsed = false }) {

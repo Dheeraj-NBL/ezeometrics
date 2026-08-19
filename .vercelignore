@@ -1,0 +1,6 @@
+# Files to ignore during Vercel deployment
+node_modules
+.git
+*.log
+.env.local
+.DS_Store

@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { DEFAULT_BASE_URL, DEFAULT_SECRET, DEFAULT_URL_MODE, SERVICES } from '../config/services';
 import { saveConfigToDisk } from '../config/storage';
+import { useSession } from './SessionContext';
 import appConfig from '../config/appConfig.json';
 
 const ConfigContext = createContext(null);
@@ -16,10 +17,23 @@ function stripPort(url) {
 }
 
 export function ConfigProvider({ children }) {
-  const [baseUrl,  setBaseUrl]  = useState(DEFAULT_BASE_URL);
-  const [secret,   setSecret]   = useState(DEFAULT_SECRET);
-  const [urlMode,  setUrlMode]  = useState(DEFAULT_URL_MODE);
-  const [services, setServices] = useState(SERVICES);
+  const { activeSession } = useSession();
+
+  // Use active session values or fall back to defaults
+  const [baseUrl,  setBaseUrl]  = useState(activeSession?.baseUrl || DEFAULT_BASE_URL);
+  const [secret,   setSecret]   = useState(activeSession?.secret || DEFAULT_SECRET);
+  const [urlMode,  setUrlMode]  = useState(activeSession?.urlMode || DEFAULT_URL_MODE);
+  const [services, setServices] = useState(activeSession?.services || SERVICES);
+
+  // Update config when active session changes
+  useEffect(() => {
+    if (activeSession) {
+      setBaseUrl(activeSession.baseUrl || DEFAULT_BASE_URL);
+      setSecret(activeSession.secret || DEFAULT_SECRET);
+      setUrlMode(activeSession.urlMode || DEFAULT_URL_MODE);
+      setServices(activeSession.services || SERVICES);
+    }
+  }, [activeSession]);
 
   // ── In-Memory State Modifiers & Disk Persistence ──────────────────────────────
   const saveBaseUrl = useCallback((url) => {

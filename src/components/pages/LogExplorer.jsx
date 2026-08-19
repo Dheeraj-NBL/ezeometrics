@@ -14,6 +14,7 @@ import { Modal } from '../common/Modal';
 import { Spinner } from '../common/Spinner';
 import { useConfig } from '../../context/ConfigContext';
 import { useToast } from '../../context/ToastContext';
+import { useAutoRefresh } from '../../hooks/useAutoRefresh';
 import { LOG_LEVELS } from '../../config/services';
 import { format, isValid } from 'date-fns';
 
@@ -741,6 +742,13 @@ export function LogExplorer() {
   }, [buildUrl, serviceId, svc, logFile, level, search, traceId, limit, offset, from, to]);
 
   useEffect(() => { if (logFile) { setOffset(0); fetchLogs(0); } }, [logFile]);
+
+  // ── Auto-refresh when live mode is enabled ──────────────────────────────────
+  useAutoRefresh(() => {
+    if (logFile && !loading) {
+      fetchLogs(offset);
+    }
+  }, [logFile, offset, level, search, traceId, from, to, limit]);
 
   // ── Apply filters from Modal ────────────────────────────────────────────────
   const handleApplyFilters = () => {

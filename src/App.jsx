@@ -5,6 +5,8 @@ import { Sidebar } from './components/common/Sidebar';
 import { TopBar } from './components/common/TopBar';
 import { ThemeProvider } from './context/ThemeContext';
 import { ConfigProvider } from './context/ConfigContext';
+import { RefreshProvider } from './context/RefreshContext';
+import { SessionProvider } from './context/SessionContext';
 import { useTheme } from './context/ThemeContext';
 
 import { Overview }          from './components/pages/Overview';
@@ -17,6 +19,7 @@ import { Traces }            from './components/pages/Traces';
 import { SlowQueries }       from './components/pages/SlowQueries';
 import { Alerts }            from './components/pages/Alerts';
 import { Settings }          from './components/pages/Settings';
+import { Onboarding }        from './components/pages/Onboarding';
 
 const PAGE_TITLES = {
   '/':            'Overview',
@@ -29,6 +32,7 @@ const PAGE_TITLES = {
   '/slow':        'Slow Queries',
   '/alerts':      'Alerts',
   '/settings':    'Settings',
+  '/onboarding':  'Server Sessions',
 };
 
 function AppLayout() {
@@ -55,40 +59,49 @@ function AppLayout() {
   return (
     <div className="flex h-screen overflow-hidden relative" style={{ backgroundColor: 'var(--bg-base)' }}>
 
-      {/* Desktop & Mobile Sidebar */}
-      <div className={`
-        fixed md:relative z-40 h-full transition-transform duration-300 md:translate-x-0
-        ${mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0'}
-      `}>
-        <Sidebar collapsed={collapsed} />
-      </div>
+      {/* Onboarding page - full screen */}
+      {pathname === '/onboarding' ? (
+        <Routes>
+          <Route path="/onboarding" element={<Onboarding />} />
+        </Routes>
+      ) : (
+        <>
+          {/* Desktop & Mobile Sidebar */}
+          <div className={`
+            fixed md:relative z-40 h-full transition-transform duration-300 md:translate-x-0
+            ${mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0'}
+          `}>
+            <Sidebar collapsed={collapsed} />
+          </div>
 
-      {/* Mobile Drawer Overlay Backdrop */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-30 md:hidden backdrop-blur-xs transition-opacity"
-          onClick={() => setMobileOpen(false)}
-        />
+          {/* Mobile Drawer Overlay Backdrop */}
+          {mobileOpen && (
+            <div
+              className="fixed inset-0 bg-black/50 z-30 md:hidden backdrop-blur-xs transition-opacity"
+              onClick={() => setMobileOpen(false)}
+            />
+          )}
+
+          {/* Main content viewport */}
+          <div className="flex flex-col flex-1 overflow-hidden min-w-0">
+            <TopBar onToggleSidebar={toggleSidebar} title={title} />
+            <main className="flex-1 overflow-auto">
+              <Routes>
+                <Route path="/"            element={<Overview />} />
+                <Route path="/logs"        element={<LogExplorer />} />
+                <Route path="/live"        element={<LiveTail />} />
+                <Route path="/runtime"     element={<RuntimeMonitoring />} />
+                <Route path="/metrics/api" element={<ApiMetrics />} />
+                <Route path="/metrics/db"  element={<DbMetrics />} />
+                <Route path="/traces"      element={<Traces />} />
+                <Route path="/slow"        element={<SlowQueries />} />
+                <Route path="/alerts"      element={<Alerts />} />
+                <Route path="/settings"    element={<Settings />} />
+              </Routes>
+            </main>
+          </div>
+        </>
       )}
-
-      {/* Main content viewport */}
-      <div className="flex flex-col flex-1 overflow-hidden min-w-0">
-        <TopBar onToggleSidebar={toggleSidebar} title={title} />
-        <main className="flex-1 overflow-auto">
-          <Routes>
-            <Route path="/"            element={<Overview />} />
-            <Route path="/logs"        element={<LogExplorer />} />
-            <Route path="/live"        element={<LiveTail />} />
-            <Route path="/runtime"     element={<RuntimeMonitoring />} />
-            <Route path="/metrics/api" element={<ApiMetrics />} />
-            <Route path="/metrics/db"  element={<DbMetrics />} />
-            <Route path="/traces"      element={<Traces />} />
-            <Route path="/slow"        element={<SlowQueries />} />
-            <Route path="/alerts"      element={<Alerts />} />
-            <Route path="/settings"    element={<Settings />} />
-          </Routes>
-        </main>
-      </div>
 
       {/* react-hot-toast — theme-aware */}
       <Toaster
@@ -120,11 +133,15 @@ function AppLayout() {
 export default function App() {
   return (
     <ThemeProvider>
-      <ConfigProvider>
-        <BrowserRouter>
-          <AppLayout />
-        </BrowserRouter>
-      </ConfigProvider>
+      <SessionProvider>
+        <ConfigProvider>
+          <RefreshProvider>
+            <BrowserRouter>
+              <AppLayout />
+            </BrowserRouter>
+          </RefreshProvider>
+        </ConfigProvider>
+      </SessionProvider>
     </ThemeProvider>
   );
 }

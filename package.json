@@ -8,6 +8,7 @@
     "json-server": "json-server --watch db.json --port 3000",
     "start": "concurrently \"npm run json-server\" \"npm run dev\"",
     "build": "vite build",
+    "vercel-build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
